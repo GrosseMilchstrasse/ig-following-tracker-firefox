@@ -1,0 +1,105 @@
+.igft-toasts {
+    --igft-surface: #ffffff;
+    --igft-text: #1c1c1e;
+    --igft-muted: #6b7280;
+    --igft-border: #e5e7eb;
+    --igft-accent: #d62976;
+    --igft-danger: #dc2626;
+    --igft-success: #059669;
+    --igft-shadow: rgba(0, 0, 0, 0.18);
+    color-scheme: light;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 2147483647 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 320px;
+    max-width: calc(100vw - 32px);
+    pointer-events: none;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.igft-toasts[data-theme="dark"] {
+    --igft-surface: #202024;
+    --igft-text: #f3f4f6;
+    --igft-muted: #a1a1aa;
+    --igft-border: #3a3a42;
+    --igft-accent: #f472b6;
+    --igft-danger: #f87171;
+    --igft-success: #34d399;
+    --igft-shadow: rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+}
+
+.igft-toast {
+    pointer-events: auto;
+    position: relative;
+    box-sizing: border-box;
+    background-color: var(--igft-surface) !important;
+    color: var(--igft-text) !important;
+    border: 1px solid var(--igft-border) !important;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px var(--igft-shadow) !important;
+    padding: 12px 32px 12px 14px;
+    border-left: 4px solid var(--igft-accent) !important;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.igft-toast.igft-toast-clickable { cursor: pointer; }
+.igft-toast.igft-toast-clickable:hover { border-color: var(--igft-accent) !important; }
+.igft-toast.igft-toast-error { border-left-color: var(--igft-danger) !important; }
+.igft-toast.igft-toast-update { border-left-color: var(--igft-success) !important; }
+
+.igft-toast-title {
+    font-weight: 600;
+    color: var(--igft-text) !important;
+}
+
+.igft-toast-body {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--igft-muted) !important;
+}
+
+.igft-toast-bar {
+    margin-top: 8px;
+    height: 4px;
+    border-radius: 999px;
+    background-color: var(--igft-border) !important;
+    overflow: hidden;
+}
+
+.igft-toast-bar > i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background-color: var(--igft-accent) !important;
+    transition: width 0.2s linear;
+}
+
+.igft-toast-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 22px;
+    height: 22px;
+    border: none;
+    background: transparent;
+    color: var(--igft-muted) !important;
+    font-size: 16px;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 4px;
+    appearance: none;
+}
+
+.igft-toast-close:hover {
+    color: var(--igft-text) !important;
+    background-color: var(--igft-border) !important;
+}

@@ -1,0 +1,470 @@
+.igft-modal {
+    --igft-surface: #ffffff;
+    --igft-text: #1c1c1e;
+    --igft-muted: #6b7280;
+    --igft-border: #e5e7eb;
+    --igft-hover: #f3f4f6;
+    --igft-accent: #d62976;
+    --igft-accent-hover: #b72c6d;
+    --igft-accent-soft: #fdf2f6;
+    --igft-input-bg: #ffffff;
+    --igft-input-text: #111827;
+    --igft-input-border: #d1d5db;
+    --igft-placeholder: #6b7280;
+    --igft-btn-disabled: #f4a6c0;
+    --igft-banner-bg: #f3f4f6;
+    --igft-banner-text: #374151;
+    --igft-success-bg: #ecfdf5;
+    --igft-success-text: #166534;
+    --igft-danger: #dc2626;
+    --igft-success: #059669;
+    --igft-icon: #9ca3af;
+    --igft-icon-hover: #374151;
+    --igft-backdrop: rgba(0, 0, 0, 0.65);
+    color-scheme: light;
+}
+
+.igft-modal[data-theme="dark"] {
+    --igft-surface: #1c1c1f;
+    --igft-text: #f3f4f6;
+    --igft-muted: #a1a1aa;
+    --igft-border: #34343a;
+    --igft-hover: #2a2a30;
+    --igft-accent: #f472b6;
+    --igft-accent-hover: #fb7185;
+    --igft-accent-soft: #33202c;
+    --igft-input-bg: #26262c;
+    --igft-input-text: #f9fafb;
+    --igft-input-border: #4b4b55;
+    --igft-placeholder: #9ca3af;
+    --igft-btn-disabled: #7f3b57;
+    --igft-banner-bg: #2a2a30;
+    --igft-banner-text: #d1d5db;
+    --igft-success-bg: #103026;
+    --igft-success-text: #86efac;
+    --igft-danger: #f87171;
+    --igft-success: #34d399;
+    --igft-icon: #a1a1aa;
+    --igft-icon-hover: #f3f4f6;
+    --igft-backdrop: rgba(0, 0, 0, 0.78);
+    color-scheme: dark;
+}
+
+.igft-modal {
+    position: fixed;
+    right: 0;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 2147483647 !important;
+    background-color: var(--igft-backdrop) !important;
+    width: 100%;
+    height: 100%;
+    color: var(--igft-text) !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.igft-modal *, .igft-modal *::before, .igft-modal *::after {
+    box-sizing: border-box;
+}
+
+.igft-modal-dialog {
+    height: calc(100% - 24px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px;
+}
+
+.igft-modal-content {
+    background-color: var(--igft-surface) !important;
+    color: var(--igft-text) !important;
+    height: 100%;
+    max-height: 640px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.igft-modal-body {
+    overflow-y: auto;
+    height: 100%;
+}
+
+.igft-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--igft-border) !important;
+}
+
+.igft-header .igft-h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--igft-text) !important;
+}
+
+.igft-theme-btn {
+    background-color: var(--igft-hover) !important;
+    color: var(--igft-text) !important;
+    border: 1px solid var(--igft-border) !important;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    appearance: none;
+}
+
+.igft-theme-btn:hover {
+    background-color: var(--igft-border) !important;
+}
+
+.igft-modal button {
+    cursor: pointer;
+    appearance: none;
+    border: none;
+    font-family: inherit;
+}
+
+.igft-modal button:disabled {
+    cursor: default;
+}
+
+.igft-modal button:focus-visible,
+.igft-modal input:focus-visible {
+    outline: 2px solid var(--igft-accent) !important;
+    outline-offset: 1px;
+}
+
+.igft-modal .p-4 { padding: 16px; }
+.igft-modal .mt-3 { margin-top: 12px; }
+.igft-modal .mt-6 { margin-top: 24px; }
+.igft-modal .mr-1 { margin-right: 4px; }
+.igft-modal .mr-2 { margin-right: 8px; }
+.igft-modal .mb-2 { margin-bottom: 8px; }
+.igft-modal .ml-2 { margin-left: 8px; }
+
+.igft-modal .flex { display: flex; }
+.igft-modal .flex-col { flex-direction: column; }
+.igft-modal .items-center { align-items: center; }
+.igft-modal .justify-between { justify-content: space-between; }
+.igft-modal .justify-center { justify-content: center; }
+
+.igft-modal .info {
+    margin-top: 12px;
+    line-height: 1.4;
+    color: var(--igft-muted) !important;
+    font-size: 12px;
+}
+
+.igft-modal .info a {
+    text-decoration: none !important;
+    color: var(--igft-accent) !important;
+}
+
+.igft-modal .info a:hover {
+    text-decoration: underline !important;
+}
+
+.igft-modal .status {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+}
+
+.igft-modal form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.igft-modal input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--igft-input-border) !important;
+    background-color: var(--igft-input-bg) !important;
+    color: var(--igft-input-text) !important;
+    font-size: 14px;
+    line-height: 1.4;
+    font-family: inherit;
+    appearance: none;
+    caret-color: var(--igft-accent) !important;
+}
+
+.igft-modal input[type="text"]:focus {
+    outline: none;
+    border-color: var(--igft-accent) !important;
+}
+
+.igft-modal input::placeholder {
+    color: var(--igft-placeholder) !important;
+    opacity: 1;
+}
+
+.igft-modal .btn-primary {
+    background-color: var(--igft-accent) !important;
+    color: #ffffff !important;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.igft-modal .btn-primary:hover {
+    background-color: var(--igft-accent-hover) !important;
+}
+
+.igft-modal .btn-primary:disabled {
+    background-color: var(--igft-btn-disabled) !important;
+    color: #ffffff !important;
+    cursor: default;
+}
+
+.igft-modal .btn-secondary {
+    background-color: var(--igft-hover) !important;
+    color: var(--igft-text) !important;
+    border: 1px solid var(--igft-border) !important;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+.igft-modal .btn-secondary:hover {
+    background-color: var(--igft-border) !important;
+}
+
+.igft-modal .circle {
+    border-radius: 100%;
+    width: 14px;
+    height: 14px;
+    margin-right: 5px;
+    flex-shrink: 0;
+}
+
+.igft-modal .circle.success { background-color: #10b981 !important; }
+.igft-modal .circle.warning { background-color: #f59e0b !important; }
+.igft-modal .circle.danger { background-color: #ef4444 !important; }
+
+.igft-modal .users {
+    margin-top: 24px;
+    user-select: none;
+}
+
+.igft-modal .user {
+    padding: 8px;
+    cursor: pointer;
+    border-top: 1px solid var(--igft-border) !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--igft-text) !important;
+}
+
+.igft-modal .user:last-child {
+    border-bottom: 1px solid var(--igft-border) !important;
+}
+
+.igft-modal .user:hover,
+.igft-modal .user.active {
+    background-color: var(--igft-hover) !important;
+}
+
+.igft-modal img {
+    border-radius: 100%;
+    width: 44px;
+    height: 44px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.igft-modal .user .actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.igft-modal .user svg {
+    box-sizing: content-box !important;
+    width: 18px;
+    height: 18px;
+    padding: 8px;
+    border-radius: 6px;
+    fill: currentColor;
+    color: var(--igft-icon) !important;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.igft-modal .user svg:hover {
+    color: var(--igft-icon-hover) !important;
+    background-color: var(--igft-border) !important;
+}
+
+.igft-modal .user .igft-auto-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: transparent !important;
+    border: none !important;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.igft-modal .user .igft-auto-label {
+    color: var(--igft-muted) !important;
+}
+
+.igft-modal .user .igft-auto-switch.on .igft-auto-label {
+    color: var(--igft-accent) !important;
+}
+
+.igft-modal .user .igft-auto-track {
+    position: relative;
+    width: 32px;
+    height: 18px;
+    border-radius: 999px;
+    border: 1px solid var(--igft-input-border) !important;
+    background-color: var(--igft-input-border) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.igft-modal .user .igft-auto-track > i {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 100%;
+    background-color: #ffffff !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease;
+}
+
+.igft-modal .user .igft-auto-switch.on .igft-auto-track {
+    background-color: var(--igft-accent) !important;
+    border-color: var(--igft-accent) !important;
+}
+
+.igft-modal .user .igft-auto-switch.on .igft-auto-track > i {
+    transform: translateX(14px);
+}
+
+.igft-modal .userinfo {
+    margin-top: 4px;
+    color: var(--igft-muted) !important;
+    font-size: 12px;
+}
+
+.igft-modal .row {
+    margin: 0 16px;
+    padding: 8px;
+    color: var(--igft-text) !important;
+}
+
+.igft-modal .row:hover {
+    background-color: var(--igft-hover) !important;
+    text-decoration: none !important;
+    color: var(--igft-text) !important;
+}
+
+.igft-modal .row:first-child { border-top: none; }
+
+.igft-modal .row a {
+    text-decoration: none !important;
+    color: var(--igft-text) !important;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.igft-modal .accountbadge {
+    color: var(--igft-muted) !important;
+    font-size: 12px;
+    flex-shrink: 0;
+    padding-left: 8px;
+}
+
+.igft-modal .accountbadge .danger { color: var(--igft-danger) !important; }
+.igft-modal .accountbadge .success { color: var(--igft-success) !important; }
+
+.igft-modal .tabs {
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px 16px;
+    user-select: none;
+}
+
+.igft-modal .tabs > div {
+    width: 100%;
+    border-bottom: 1px solid var(--igft-border) !important;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+}
+
+.igft-modal .tabs input[type="radio"] {
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--igft-accent) !important;
+}
+
+.igft-modal .tabs label {
+    cursor: pointer;
+    width: 100%;
+    padding: 8px;
+    color: var(--igft-muted) !important;
+    font-weight: 600;
+}
+
+.igft-modal .tabs input[type="radio"]:checked + label {
+    color: var(--igft-text) !important;
+}
+
+.igft-modal .tab-content {
+    display: none;
+    padding-bottom: 16px;
+}
+
+.igft-modal .banner {
+    margin: 0 16px;
+    padding: 12px;
+    border-radius: 6px;
+    color: var(--igft-banner-text) !important;
+    background-color: var(--igft-banner-bg) !important;
+}
+
+.igft-modal .banner.success {
+    color: var(--igft-success-text) !important;
+    background-color: var(--igft-success-bg) !important;
+}
+
+.igft-modal .user svg.sync.loading > path {
+    animation: igft-spin 0.7s linear infinite;
+    transform-box: view-box;
+    transform-origin: center;
+}
+
+@keyframes igft-spin {
+    100% { transform: rotate(360deg); }
+}

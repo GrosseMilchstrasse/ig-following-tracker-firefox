@@ -1,0 +1,36 @@
+{
+    "name": "__MSG_extName__",
+    "description": "__MSG_extDescription__",
+    "default_locale": "en",
+    "version": "1.0.0",
+    "manifest_version": 3,
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "instagram-following-tracker@local.addon",
+            "strict_min_version": "109.0"
+        }
+    },
+    "permissions": ["scripting", "storage", "unlimitedStorage"],
+    "background": {
+        "scripts": ["background.js"]
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://www.instagram.com/*"],
+            "css": ["toast.css"],
+            "js": ["autoUpdate.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "host_permissions": [
+        "https://www.instagram.com/*"
+    ],
+    "action": {
+        "default_title": "__MSG_extName__"
+    },
+    "icons": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+    }
+}

@@ -1,0 +1,143 @@
+{
+    "extName": {
+        "message": "Instagram Following Tracker"
+    },
+    "extDescription": {
+        "message": "Track who a user recently started following on Instagram."
+    },
+    "modalDescription": {
+        "message": "Load the list of profiles followed by a user on different days to identify whom they started following and unfollowed during the period."
+    },
+    "about": {
+        "message": "About"
+    },
+    "lightMode": {
+        "message": "Light"
+    },
+    "darkMode": {
+        "message": "Dark"
+    },
+    "switchToLight": {
+        "message": "Switch to light mode"
+    },
+    "switchToDark": {
+        "message": "Switch to dark mode"
+    },
+    "autoUpdateHint": {
+        "message": "Auto-update on a new day"
+    },
+    "autoOn": {
+        "message": "Auto on"
+    },
+    "autoOff": {
+        "message": "Auto off"
+    },
+    "never": {
+        "message": "never"
+    },
+    "today": {
+        "message": "today"
+    },
+    "unfollowed": {
+        "message": "UNFOLLOWED"
+    },
+    "following": {
+        "message": "STARTED FOLLOWING"
+    },
+    "add": {
+        "message": "Add"
+    },
+    "loading": {
+        "message": "Loading"
+    },
+    "loginWarning": {
+        "message": "Instagram login not detected."
+    },
+    "successBanner": {
+        "message": "The profiles have been saved. Reload on another day to check for changes during the period."
+    },
+    "limitError": {
+        "message": "It looks like Instagram is blocking the request, please try again later."
+    },
+    "usernameInput": {
+        "message": "Username..."
+    },
+    "confirmAlert": {
+        "message": "Are you sure you want to delete this profile's data?"
+    },
+    "emptyAlert": {
+        "message": "User not provided."
+    },
+    "userNotFound": {
+        "message": "User not found."
+    },
+    "tryAnotherAccount": {
+        "message": "Oops, try with another account."
+    },
+    "privateAccount": {
+        "message": "The account is private, and you don't follow it."
+    },
+    "restrictedList": {
+        "message": "Instagram restricts the list of profiles this account follows and hides it from everyone, so it cannot be loaded."
+    },
+    "checking": {
+        "message": "Checking..."
+    },
+    "disabledAccount": {
+        "message": "Account disabled"
+    },
+    "enabledAccount": {
+        "message": "Account reactivated"
+    },
+    "noNewFollowing": {
+        "message": "Did not start following anyone between the two most recent loads."
+    },
+    "noUnfollowed": {
+        "message": "Did not unfollow anyone between the two most recent loads."
+    },
+    "noComparisonYet": {
+        "message": "Load this account again on a different day to compare changes."
+    },
+    "lastLoad": {
+        "message": "Last load"
+    },
+    "totalFollowing": {
+        "message": "Total following"
+    },
+    "autoUpdate": {
+        "message": "Auto-update"
+    },
+    "autoUpdateError": {
+        "message": "Auto-update error"
+    },
+    "autoUpdating": {
+        "message": "Auto-updating @$1"
+    },
+    "autoUpdateFailed": {
+        "message": "Auto-update failed for @$1"
+    },
+    "autoUpdateFirst": {
+        "message": "Auto-update on for @$1"
+    },
+    "firstSnapshot": {
+        "message": "First snapshot saved."
+    },
+    "startedFollowingCount": {
+        "message": "$1 started following"
+    },
+    "unfollowedCount": {
+        "message": "$1 unfollowed"
+    },
+    "newUpdates": {
+        "message": "New updates for @$1"
+    },
+    "clickToView": {
+        "message": "$1 — click to view"
+    },
+    "noChanges": {
+        "message": "No changes for @$1"
+    },
+    "checkedToday": {
+        "message": "Checked today"
+    }
+}
