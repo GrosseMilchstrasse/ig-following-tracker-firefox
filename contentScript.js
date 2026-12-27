@@ -3,7 +3,17 @@ async function init() {
     if (document.querySelector(".igft-modal:not(.igft-auto)")) return void document.documentElement.removeAttribute("data-igft-mode");
     const staleAuto = document.querySelector(".igft-auto");
     if (staleAuto) staleAuto.remove();
-    let e = !1, t = new AbortController, n = 0, i = 0, s = [], a = 0, r = {}, o = !1, autoError = null, activeProgress = null, storageReady;
+    let e = !1,
+        t = new AbortController,
+        n = 0,
+        i = 0,
+        s = [],
+        a = 0,
+        r = {},
+        o = !1,
+        autoError = null,
+        activeProgress = null,
+        storageReady;
     if (!AUTO) browser.runtime.onMessage.addListener(msg => {
         if (msg && msg.type === "selectUser" && msg.username) applySelect(msg.username);
     });
@@ -19,9 +29,9 @@ async function init() {
     };
     const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     const stored = await browser.storage.local.get("theme").catch(() => ({}));
-    let theme = stored.theme === "light" || stored.theme === "dark"
-        ? stored.theme
-        : (prefersDark || pageIsDark() ? "dark" : "light");
+    let theme = stored.theme === "light" || stored.theme === "dark" ?
+        stored.theme :
+        (prefersDark || pageIsDark() ? "dark" : "light");
 
     function toastHost() {
         let host = document.getElementById("igft-toasts");
@@ -61,7 +71,10 @@ async function init() {
         el.appendChild(close);
         if (options.duration) timer = setTimeout(() => el.remove(), options.duration);
         el.addEventListener("click", options.click || (options.username ? () => {
-            browser.runtime.sendMessage({type: "openTracker", username: options.username}).catch(() => {});
+            browser.runtime.sendMessage({
+                type: "openTracker",
+                username: options.username
+            }).catch(() => {});
             el.remove();
         } : null));
         toastHost().appendChild(el);
@@ -78,12 +91,16 @@ async function init() {
         const title = el.querySelector(".igft-toast-title");
         const body = el.querySelector(".igft-toast-body");
         return {
-            setTitle(v) { title.textContent = v; },
+            setTitle(v) {
+                title.textContent = v;
+            },
             setProgress(pct, text) {
                 fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
                 if (text && body) body.textContent = text;
             },
-            remove() { el.remove(); }
+            remove() {
+                el.remove();
+            }
         };
     }
 
@@ -104,10 +121,13 @@ async function init() {
         f = g ? g[0] : null;
     let h = c ? c[1] : null;
     h || (h = d ? d[1] : null);
-    const p = {"X-Asbd-Id": "129477", "X-Requested-With": "XMLHttpRequest"};
+    const p = {
+        "X-Asbd-Id": "129477",
+        "X-Requested-With": "XMLHttpRequest"
+    };
     u && (p["X-Csrftoken"] = u[0]),
-    m && (p["X-Ig-App-Id"] = m[0]),
-    sessionStorage.getItem("www-claim-v2") && (p["X-Ig-Www-Claim"] = sessionStorage.getItem("www-claim-v2"));
+        m && (p["X-Ig-App-Id"] = m[0]),
+        sessionStorage.getItem("www-claim-v2") && (p["X-Ig-Www-Claim"] = sessionStorage.getItem("www-claim-v2"));
 
     function elem(tag, className, text) {
         const el = document.createElement(tag);
@@ -174,13 +194,15 @@ async function init() {
     v.querySelector("#aboutLink").textContent = browser.i18n.getMessage("about");
     v.querySelector("#addInput").placeholder = browser.i18n.getMessage("usernameInput");
     v.querySelector("#addButton").textContent = browser.i18n.getMessage("add");
-    const ncount = elem("span", "", "0"), ucount = elem("span", "", "0");
+    const ncount = elem("span", "", "0"),
+        ucount = elem("span", "", "0");
     ncount.id = "ncount";
     ucount.id = "ucount";
     v.querySelector('label[for="following"]').append(browser.i18n.getMessage("following") + " (", ncount, ")");
     v.querySelector('label[for="unfollowed"]').append(browser.i18n.getMessage("unfollowed") + " (", ucount, ")");
     if (!AUTO) document.body.style.overflowY = "hidden";
     const themeToggle = document.getElementById("themeToggle");
+
     function applyTheme(value) {
         theme = value;
         v.dataset.theme = value;
@@ -189,26 +211,31 @@ async function init() {
         themeToggle.setAttribute("aria-label", themeToggle.title);
     }
     applyTheme(theme);
-    themeToggle.addEventListener("click", function () {
+    themeToggle.addEventListener("click", function() {
         applyTheme(theme === "dark" ? "light" : "dark");
-        browser.storage.local.set({theme});
+        browser.storage.local.set({
+            theme
+        });
     });
-    if (v.addEventListener("click", function (n) {
-        if (n.target.matches(".igft-modal-dialog") || n.target.matches(".igft-modal"))
-            return v.remove(), document.body.style.overflowY = "visible", e = !1, void t.abort();
-    }), !h)
+    if (v.addEventListener("click", function(n) {
+            if (n.target.matches(".igft-modal-dialog") || n.target.matches(".igft-modal"))
+                return v.remove(), document.body.style.overflowY = "visible", e = !1, void t.abort();
+        }), !h)
         return AUTO ? (v.remove(), document.documentElement.removeAttribute("data-igft-mode"), void 0) : void document.querySelector(".igft-modal .status").replaceChildren(elem("span", "circle danger"), document.createTextNode(" " + browser.i18n.getMessage("loginWarning")));
 
     let y = document.getElementById("addButton");
-    document.getElementById("aboutLink").addEventListener("click", function (e) {
+    document.getElementById("aboutLink").addEventListener("click", function(e) {
         e.preventDefault();
-        browser.runtime.sendMessage({type: "openAbout"}).catch(() => {
+        browser.runtime.sendMessage({
+            type: "openAbout"
+        }).catch(() => {
             window.open(browser.runtime.getURL("about.html"), "_blank");
         });
     });
-    document.querySelector(".igft-modal form").addEventListener("submit", function (e) {
+    document.querySelector(".igft-modal form").addEventListener("submit", function(e) {
         e.preventDefault();
-        const t = document.getElementById("addInput"), n = t.value.trim().replace(/^@+/, "");
+        const t = document.getElementById("addInput"),
+            n = t.value.trim().replace(/^@+/, "");
         if ("" == n) return notify(browser.i18n.getMessage("emptyAlert"));
         G(n), t.value = "", t.blur();
     });
@@ -295,7 +322,10 @@ async function init() {
 
     function L() {
         if (P()) return;
-        const tabs = document.querySelector(".tabs"), tabFollowing = document.getElementById("tab-following"), tabUnfollowed = document.getElementById("tab-unfollowed"), history = document.getElementById("history");
+        const tabs = document.querySelector(".tabs"),
+            tabFollowing = document.getElementById("tab-following"),
+            tabUnfollowed = document.getElementById("tab-unfollowed"),
+            history = document.getElementById("history");
         if (0 == s.length)
             return tabs.style.display = "none", [tabFollowing, tabUnfollowed].forEach(e => {
                 e.replaceChildren(), e.style.display = "none";
@@ -304,7 +334,8 @@ async function init() {
             });
         tabs.style.display = "block";
         document.querySelector('.tabs input[type="radio"]:checked') || (document.getElementById("following").checked = !0, tabFollowing.style.display = "block");
-        const t = s[a].following || [], n = D();
+        const t = s[a].following || [],
+            n = D();
         if (1 == t.length && t[0].date == n) {
             const msg = browser.i18n.getMessage("successBanner");
             tabFollowing.replaceChildren(banner(msg, "success"));
@@ -323,12 +354,16 @@ async function init() {
             history.replaceChildren();
             return;
         }
-        const recent = t.slice(-2), i = b(recent[0].users), o = b(recent[1].users);
+        const recent = t.slice(-2),
+            i = b(recent[0].users),
+            o = b(recent[1].users);
         let l = {};
         for (const item of i) l[item.id] = !0;
         let c = {};
         for (const item of o) c[item.id] = !0;
-        const d = s[a].id, u = r[d] || [], m = i.filter(e => void 0 === c[e.id]);
+        const d = s[a].id,
+            u = r[d] || [],
+            m = i.filter(e => void 0 === c[e.id]);
         setRows(tabUnfollowed, m, browser.i18n.getMessage("noUnfollowed"), t => M(t, !0 === t.disabled ? "danger" : "", browser.i18n.getMessage("disabledAccount")));
         const g = o.filter(e => void 0 === l[e.id]);
         setRows(tabFollowing, g, browser.i18n.getMessage("noNewFollowing"), t => {
@@ -349,8 +384,10 @@ async function init() {
         frag.appendChild(elem("div", "igft-history-title", browser.i18n.getMessage("historyTitle")));
         let count = 0;
         for (let k = t.length - 3; k >= 0; k--) {
-            const older = b(t[k].users), newer = b(t[k + 1].users);
-            const oldMap = {}, newMap = {};
+            const older = b(t[k].users),
+                newer = b(t[k + 1].users);
+            const oldMap = {},
+                newMap = {};
             older.forEach(u => oldMap[u.id] = !0);
             newer.forEach(u => newMap[u.id] = !0);
             const added = newer.filter(u => !oldMap[u.id]);
@@ -377,7 +414,10 @@ async function init() {
     async function S(e, n) {
         try {
             const i = "https://www.instagram.com/api/v1/friendships/" + e + "/following/?count=12&query=" + encodeURIComponent(n.username) + "&search_surface=follow_list_page",
-                s = await fetch(i, {headers: p, signal: t.signal});
+                s = await fetch(i, {
+                    headers: p,
+                    signal: t.signal
+                });
             if (200 != s.status) return null;
             const a = await s.json().catch(() => null);
             return a && Array.isArray(a.users) ? a.users.some(e => R(e).id == n.id) : null;
@@ -389,11 +429,23 @@ async function init() {
     async function I(e) {
         if (!o) {
             try {
-                const n = await fetch("https://www.instagram.com/api/v1/users/" + e + "/info/", {headers: p, signal: t.signal});
-                if (404 == n.status) return {disabled: !0, username: null};
+                const n = await fetch("https://www.instagram.com/api/v1/users/" + e + "/info/", {
+                    headers: p,
+                    signal: t.signal
+                });
+                if (404 == n.status) return {
+                    disabled: !0,
+                    username: null
+                };
                 if (429 == n.status && (o = !0), 200 == n.status) {
                     const e = await n.json().catch(() => null);
-                    return e && e.user ? {disabled: !1, username: e.user.username || null} : {disabled: !0, username: null};
+                    return e && e.user ? {
+                        disabled: !1,
+                        username: e.user.username || null
+                    } : {
+                        disabled: !0,
+                        username: null
+                    };
                 }
             } catch (e) {
                 return null;
@@ -402,7 +454,13 @@ async function init() {
         }
         try {
             const t = await q(e);
-            return t ? {disabled: !1, username: t.username || null} : {disabled: !0, username: null};
+            return t ? {
+                disabled: !1,
+                username: t.username || null
+            } : {
+                disabled: !0,
+                username: null
+            };
         } catch (e) {
             return null;
         }
@@ -412,10 +470,14 @@ async function init() {
         const n = t.target.closest(".user");
         if (n && !e) {
             if (document.querySelectorAll(".user").forEach(e => e.classList.remove("active")), n.classList.add("active"), index = parseInt(n.id), t.target.closest(".igft-auto-switch"))
-                return s[index].autoUpdate = !s[index].autoUpdate, browser.storage.local.set({data: s}), void E();
+                return s[index].autoUpdate = !s[index].autoUpdate, browser.storage.local.set({
+                    data: s
+                }), void E();
             if (t.target.closest(".trash")) {
                 if (!confirm(browser.i18n.getMessage("confirmAlert"))) return;
-                return s.splice(index, 1), browser.storage.local.set({data: s}), a = 0, E(), void L();
+                return s.splice(index, 1), browser.storage.local.set({
+                    data: s
+                }), a = 0, E(), void L();
             }
             t.target.closest(".sync") && G(s[index].username);
             a = index;
@@ -430,14 +492,16 @@ async function init() {
         const weeks = parseInt(sel.value) || 0;
         s[idx].historyWeeks = weeks;
         pruneFollowing(s[idx].following || [], weeks);
-        browser.storage.local.set({data: s});
+        browser.storage.local.set({
+            data: s
+        });
         a = idx;
         E();
         L();
     });
 
     document.querySelectorAll('.tabs input[type="radio"]').forEach(e => {
-        e.addEventListener("change", function () {
+        e.addEventListener("change", function() {
             const e = this.value;
             document.querySelectorAll(".tab-content").forEach(e => {
                 e.style.display = "none";
@@ -471,28 +535,33 @@ async function init() {
         return t ? t[1] : null;
     }
 
-    const A = k("DTSGInitialData"), T = k("LSD");
+    const A = k("DTSGInitialData"),
+        T = k("LSD");
 
     async function q(e) {
         const n = {
-            av: c ? c[1] : "0",
-            __user: "0",
-            __a: "1",
-            __comet_req: "7",
-            fb_api_caller_class: "RelayModern",
-            fb_api_req_friendly_name: "PolarisProfilePageContentQuery",
-            doc_id: x,
-            server_timestamps: "true",
-            variables: JSON.stringify({
-                id: String(e),
-                render_surface: "PROFILE",
-                enable_integrity_filters: !0,
-                __relay_internal__pv__PolarisCannesGuardianExperienceEnabledrelayprovider: !0,
-                __relay_internal__pv__PolarisCASB976ProfileEnabledrelayprovider: !1,
-                __relay_internal__pv__PolarisRepostsConsumptionEnabledrelayprovider: !1,
-                __relay_internal__pv__PolarisWebSchoolsEnabledrelayprovider: !1
-            })
-        }, i = {...p, "X-Fb-Friendly-Name": "PolarisProfilePageContentQuery"};
+                av: c ? c[1] : "0",
+                __user: "0",
+                __a: "1",
+                __comet_req: "7",
+                fb_api_caller_class: "RelayModern",
+                fb_api_req_friendly_name: "PolarisProfilePageContentQuery",
+                doc_id: x,
+                server_timestamps: "true",
+                variables: JSON.stringify({
+                    id: String(e),
+                    render_surface: "PROFILE",
+                    enable_integrity_filters: !0,
+                    __relay_internal__pv__PolarisCannesGuardianExperienceEnabledrelayprovider: !0,
+                    __relay_internal__pv__PolarisCASB976ProfileEnabledrelayprovider: !1,
+                    __relay_internal__pv__PolarisRepostsConsumptionEnabledrelayprovider: !1,
+                    __relay_internal__pv__PolarisWebSchoolsEnabledrelayprovider: !1
+                })
+            },
+            i = {
+                ...p,
+                "X-Fb-Friendly-Name": "PolarisProfilePageContentQuery"
+            };
         A && (n.fb_dtsg = A, n.jazoest = "2" + [...A].reduce((e, t) => e + t.charCodeAt(0), 0));
         T && (n.lsd = T, i["X-Fb-Lsd"] = T);
         const s = await fetch("https://www.instagram.com/graphql/query", {
@@ -509,7 +578,11 @@ async function init() {
             r = JSON.parse(a);
         } catch (e) {}
         if (!r)
-            throw console.log("Profile Tracker: GraphQL responded without JSON", {fb_dtsg: !!A, lsd: !!T, body: a.slice(0, 300)}), browser.i18n.getMessage("limitError");
+            throw console.log("Profile Tracker: GraphQL responded without JSON", {
+                fb_dtsg: !!A,
+                lsd: !!T,
+                body: a.slice(0, 300)
+            }), browser.i18n.getMessage("limitError");
         if (!(r.data && r.data.user) && Array.isArray(r.errors) && r.errors.some(e => !e.is_transient && Array.isArray(e.path) && "user" == e.path[0]))
             return null;
         if (!r.data || r.errors)
@@ -524,7 +597,9 @@ async function init() {
                 clearTimeout(s), t.signal.removeEventListener("abort", i), n();
             }
             const s = setTimeout(i, e);
-            t.signal.addEventListener("abort", i, {once: !0});
+            t.signal.addEventListener("abort", i, {
+                once: !0
+            });
         });
     }
 
@@ -581,22 +656,29 @@ async function init() {
         };
     }
 
-    const N = 200, z = 100;
+    const N = 200,
+        z = 100;
 
     async function j(e, n) {
-        const i = await fetch(function (e, t) {
+        const i = await fetch(function(e, t) {
             let n = "https://www.instagram.com/api/v1/friendships/" + e + "/following/?count=" + N;
             return t && (n += "&max_id=" + encodeURIComponent(t)), n;
-        }(e, n), {headers: p, signal: t.signal});
+        }(e, n), {
+            headers: p,
+            signal: t.signal
+        });
         if (200 != i.status) throw browser.i18n.getMessage("limitError");
         return i.json();
     }
 
     async function F(e) {
-        const n = await async function (e) {
+        const n = await async function(e) {
             const n = e.toLowerCase();
             try {
-                const i = await fetch("https://www.instagram.com/api/v1/web/search/topsearch/?context=blended&query=" + encodeURIComponent(e), {headers: p, signal: t.signal});
+                const i = await fetch("https://www.instagram.com/api/v1/web/search/topsearch/?context=blended&query=" + encodeURIComponent(e), {
+                    headers: p,
+                    signal: t.signal
+                });
                 if (200 == i.status) {
                     const e = ((await i.json()).users || []).find(e => e.user && e.user.username && e.user.username.toLowerCase() == n);
                     if (e) return String(e.user.pk);
@@ -605,9 +687,12 @@ async function init() {
             if (P()) return null;
             let i = !1;
             try {
-                const n = await fetch("https://www.instagram.com/" + encodeURIComponent(e) + "/", {credentials: "include", signal: t.signal});
+                const n = await fetch("https://www.instagram.com/" + encodeURIComponent(e) + "/", {
+                    credentials: "include",
+                    signal: t.signal
+                });
                 if (404 == n.status && (i = !0), 200 == n.status) {
-                    const t = function (e, t) {
+                    const t = function(e, t) {
                         const n = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
                             i = [new RegExp('"id":"(\\d+)","username":"' + n + '"', "i"), new RegExp('"username":"' + n + '","id":"(\\d+)"', "i"), /"profilePage_(\d+)"/, /"profile_id":"(\d+)"/, /"owner":\{"id":"(\d+)"/];
                         for (const t of i) {
@@ -624,13 +709,17 @@ async function init() {
         }(e);
         if (!n) throw browser.i18n.getMessage("tryAnotherAccount");
         if (o) return X(e, n);
-        const i = await fetch("https://www.instagram.com/api/v1/users/" + n + "/info/", {headers: p, signal: t.signal});
+        const i = await fetch("https://www.instagram.com/api/v1/users/" + n + "/info/", {
+            headers: p,
+            signal: t.signal
+        });
         if (404 == i.status) throw browser.i18n.getMessage("userNotFound");
         if (429 == i.status && (o = !0), 200 != i.status) {
             if (P()) throw browser.i18n.getMessage("limitError");
             return X(e, n);
         }
-        const s = await i.json().catch(() => null), a = s ? s.user : null;
+        const s = await i.json().catch(() => null),
+            a = s ? s.user : null;
         if (!a) throw browser.i18n.getMessage("tryAnotherAccount");
         let r = !1;
         return a.friendship_status ? r = !!a.friendship_status.following : a.is_private && (r = await U(n)), {
@@ -660,7 +749,10 @@ async function init() {
 
     async function U(e) {
         try {
-            const n = await fetch("https://www.instagram.com/api/v1/friendships/show/" + e + "/", {headers: p, signal: t.signal});
+            const n = await fetch("https://www.instagram.com/api/v1/friendships/show/" + e + "/", {
+                headers: p,
+                signal: t.signal
+            });
             if (200 != n.status) return !1;
             return !!(await n.json()).following;
         } catch (e) {
@@ -673,7 +765,7 @@ async function init() {
         s.length > 0 && s.forEach((e, n) => {
             e.username == t && (o = n);
         });
-        null != o && function (e) {
+        null != o && function(e) {
             spinIndex = e;
             const t = document.getElementById(e);
             t && t.querySelector(".sync").classList.add("loading");
@@ -688,15 +780,32 @@ async function init() {
             if (P()) return;
             if (n.is_private && !n.followed_by_viewer && n.username != f)
                 throw browser.i18n.getMessage("privateAccount");
-            const l = {id: n.id, username: n.username, profile_pic: n.profile_pic, count: n.count, following: [], historyWeeks: 0};
+            const l = {
+                id: n.id,
+                username: n.username,
+                profile_pic: n.profile_pic,
+                count: n.count,
+                following: [],
+                historyWeeks: 0
+            };
             null == o ? (s.push(l), a = s.length - 1) : (s[o].profile_pic = l.profile_pic, s[o].count = l.count, a = o);
-            await async function (t) {
+            await async function(t) {
                 e = !0;
                 const n = {};
                 let a = [];
                 async function o(e) {
-                    const i = s[t].count, r = N - z, o = i > 0 ? 2 * Math.ceil(i / r) + 10 : 400, l = Math.max(1, Math.ceil(i / r)), c = {};
-                    let d = 0, u = "", m = 0, g = 0, f = 0, h = 0, p = 0;
+                    const i = s[t].count,
+                        r = N - z,
+                        o = i > 0 ? 2 * Math.ceil(i / r) + 10 : 400,
+                        l = Math.max(1, Math.ceil(i / r)),
+                        c = {};
+                    let d = 0,
+                        u = "",
+                        m = 0,
+                        g = 0,
+                        f = 0,
+                        h = 0,
+                        p = 0;
                     for (; m < o;) {
                         const i = await j(s[t].id, u);
                         if (m++, i.special_empty_state && 0 == a.length && 0 == (i.users || []).length)
@@ -708,7 +817,8 @@ async function init() {
                             c[t.id] = !0;
                             n[t.id] || (n[t.id] = !0, a.push(t), p++);
                         });
-                        const o = [0, .9, .97, .99], w = o[Math.min(e, o.length - 2)];
+                        const o = [0, .9, .97, .99],
+                            w = o[Math.min(e, o.length - 2)];
                         C(w + (o[Math.min(e + 1, o.length - 1)] - w) * Math.min(m / l, .99));
                         const v = i.next_max_id;
                         if (null == v || "" === v) break;
@@ -723,11 +833,17 @@ async function init() {
                             if (String(v) == u) break;
                             u = String(v);
                         }
-                        if (await B(), P()) return {lost: 0, added: p};
+                        if (await B(), P()) return {
+                            lost: 0,
+                            added: p
+                        };
                     }
                     const w = Math.max(0, f - h);
                     console.log("Profile Tracker: pass " + (e + 1) + ", " + m + " pages, " + g + " received, " + f + " duplicates (" + h + " from overlap), " + w + " lost, " + p + " added, " + a.length + " unique, profile count " + i);
-                    return {lost: w, added: p};
+                    return {
+                        lost: w,
+                        added: p
+                    };
                 }
                 const l = 3;
                 try {
@@ -746,7 +862,8 @@ async function init() {
                     c > 0 && a.length < .95 * c && console.log("Profile Tracker: " + a.length + "/" + c + " profiles loaded");
                     const u = s[t].following;
                     if (u.length > 0) {
-                        const e = b(u[u.length - 1].users), i = e.filter(e => !n[e.id]).slice(0, 30);
+                        const e = b(u[u.length - 1].users),
+                            i = e.filter(e => !n[e.id]).slice(0, 30);
                         for (let e = 0; e < i.length; e++) {
                             const r = i[e];
                             if (y.innerText = browser.i18n.getMessage("checking") + " (" + (e + 1) + "/" + i.length + ")", AUTO && activeProgress && activeProgress.setProgress(100, browser.i18n.getMessage("checking") + " (" + (e + 1) + "/" + i.length + ")"), await B(), P()) return;
@@ -758,10 +875,13 @@ async function init() {
                                 if (!e.disabled && e.username && e.username != r.username) {
                                     if (r.username = e.username, await B(), P()) return;
                                     o = await S(s[t].id, r);
-                                }
-                                !1 === o && (r.disabled = e.disabled);
-                            }
-                            !0 === o && (delete r.disabled, n[r.id] = !0, a.push({id: r.id, username: r.username, full_name: r.full_name || "", profile_pic: r.profile_pic}));
+                                }!1 === o && (r.disabled = e.disabled);
+                            }!0 === o && (delete r.disabled, n[r.id] = !0, a.push({
+                                id: r.id,
+                                username: r.username,
+                                full_name: r.full_name || "",
+                                profile_pic: r.profile_pic
+                            }));
                         }
                         const o = r[s[t].id] || [];
                         a.forEach(e => {
@@ -772,10 +892,17 @@ async function init() {
                     e = !1;
                     H();
                     $();
-                    u.push({date: D(), users: a});
+                    u.push({
+                        date: D(),
+                        users: a
+                    });
                     pruneFollowing(u, s[t].historyWeeks || 0);
                     i++;
-                    await browser.storage.local.set({data: s, limit: i, disabledAccounts: r});
+                    await browser.storage.local.set({
+                        data: s,
+                        limit: i,
+                        disabledAccounts: r
+                    });
                     E();
                     L();
                 } catch (t) {
@@ -825,15 +952,23 @@ async function init() {
                 }
                 if (autoError) {
                     failed.push(target.username);
-                    makeToast(browser.i18n.getMessage("autoUpdateFailed", [target.username]), String(autoError), {kind: "error", duration: 8000});
+                    makeToast(browser.i18n.getMessage("autoUpdateFailed", [target.username]), String(autoError), {
+                        kind: "error",
+                        duration: 8000
+                    });
                     continue;
                 }
                 const after = s[idx] && s[idx].following ? s[idx].following.slice(-2) : [];
                 if (!before.length) {
-                    makeToast(browser.i18n.getMessage("autoUpdateFirst", [target.username]), browser.i18n.getMessage("firstSnapshot"), {kind: "info", username: target.username, duration: 6000});
+                    makeToast(browser.i18n.getMessage("autoUpdateFirst", [target.username]), browser.i18n.getMessage("firstSnapshot"), {
+                        kind: "info",
+                        username: target.username,
+                        duration: 6000
+                    });
                     continue;
                 }
-                const prev = {}, curr = {};
+                const prev = {},
+                    curr = {};
                 b(before[before.length - 1].users).forEach(u => prev[u.id] = !0);
                 b(after.length ? after[after.length - 1].users : []).forEach(u => curr[u.id] = !0);
                 const added = Object.keys(curr).filter(id => !prev[id]).length;
@@ -842,12 +977,24 @@ async function init() {
                     const parts = [];
                     if (added) parts.push(browser.i18n.getMessage("startedFollowingCount", [String(added)]));
                     if (removed) parts.push(browser.i18n.getMessage("unfollowedCount", [String(removed)]));
-                    makeToast(browser.i18n.getMessage("newUpdates", [target.username]), browser.i18n.getMessage("clickToView", [parts.join(", ")]), {kind: "update", username: target.username});
+                    makeToast(browser.i18n.getMessage("newUpdates", [target.username]), browser.i18n.getMessage("clickToView", [parts.join(", ")]), {
+                        kind: "update",
+                        username: target.username
+                    });
                 } else {
-                    makeToast(browser.i18n.getMessage("noChanges", [target.username]), browser.i18n.getMessage("checkedToday"), {kind: "info", username: target.username, duration: 4000});
+                    makeToast(browser.i18n.getMessage("noChanges", [target.username]), browser.i18n.getMessage("checkedToday"), {
+                        kind: "info",
+                        username: target.username,
+                        duration: 4000
+                    });
                 }
             }
-            await browser.storage.local.set({autoAttempt: {date: today, failed}});
+            await browser.storage.local.set({
+                autoAttempt: {
+                    date: today,
+                    failed
+                }
+            });
         } finally {
             activeProgress = null;
             progress.remove();
@@ -858,7 +1005,10 @@ async function init() {
         try {
             await autoRun();
         } catch (err) {
-            makeToast(browser.i18n.getMessage("autoUpdateError"), String(err), {kind: "error", duration: 8000});
+            makeToast(browser.i18n.getMessage("autoUpdateError"), String(err), {
+                kind: "error",
+                duration: 8000
+            });
         } finally {
             v.remove();
             document.documentElement.removeAttribute("data-igft-mode");

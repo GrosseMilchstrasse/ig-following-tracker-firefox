@@ -83,8 +83,21 @@ All data stays in your browser's local storage. The extension does not send your
 ├── contentScript.css          Tracker modal styles
 ├── toast.css                  Notification toast styles
 ├── manifest.json              Extension manifest (Manifest V3)
+├── build.py                   Deterministic XPI packaging script
 └── icon*.png                  Extension icons
 ```
+
+## Building the XPI and source code submission
+
+The shipped files are plain HTML, CSS, and JavaScript with **no build step, no minification, no bundler, and no external dependencies**. The files inside the XPI are byte-for-byte identical to the source files in this repository, so the repository itself (or the provided `-source.zip` archive) is the complete source code for AMO review.
+
+To reproduce the exact `xpi-build/instagram-following-tracker-1.0.0.xpi` from the sources:
+
+- Environment: any OS with Python 3 (standard library only); no Node.js, npm, or third-party tools required.
+- Command (run from the repository root): `python3 build.py` (or `python build.py` on Windows).
+- Output: `xpi-build/instagram-following-tracker-1.0.0.xpi`, containing the 11 files listed in `build.py` with fixed ZIP timestamps, so repeated builds produce identical bytes.
+
+Optional lint check: `npx web-ext lint --source-dir .` (requires Node.js and network access to fetch `web-ext`; not needed to build the XPI).
 
 ## Localization
 
