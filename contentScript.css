@@ -369,6 +369,28 @@
     transform: translateX(14px);
 }
 
+.igft-modal .user .igft-history-select {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--igft-muted) !important;
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 6px;
+    padding: 2px 3px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.igft-modal .user .igft-history-select[data-enabled="true"] {
+    color: var(--igft-accent) !important;
+    border-color: var(--igft-accent) !important;
+}
+
+.igft-modal .user .igft-history-select:hover {
+    background-color: var(--igft-border) !important;
+}
+
 .igft-modal .userinfo {
     margin-top: 4px;
     color: var(--igft-muted) !important;
@@ -467,4 +489,55 @@
 
 @keyframes igft-spin {
     100% { transform: rotate(360deg); }
+}
+
+.igft-modal .igft-history {
+    padding: 0 16px 16px;
+}
+
+.igft-modal .igft-history-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--igft-muted) !important;
+    padding-top: 8px;
+    border-top: 1px solid var(--igft-border) !important;
+}
+
+.igft-modal .igft-history details {
+    margin-top: 6px;
+    border: 1px solid var(--igft-border) !important;
+    border-radius: 6px;
+    background-color: var(--igft-banner-bg) !important;
+}
+
+.igft-modal .igft-history summary {
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--igft-text) !important;
+    cursor: pointer;
+    user-select: none;
+}
+
+.igft-modal .igft-history .igft-history-group {
+    padding: 4px 10px 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--igft-muted) !important;
+}
+
+.igft-modal .igft-history .row {
+    margin: 0;
+    padding: 4px 10px;
+}
+
+.igft-modal .igft-history .row img {
+    width: 22px;
+    height: 22px;
+    margin-right: 8px;
+}
+
+.igft-modal .igft-history .banner {
+    margin: 6px 0 0;
+    font-size: 12px;
 }

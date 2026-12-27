@@ -10,12 +10,13 @@ The extension saves snapshots of a user's following list on different days and c
 - Compare the two most recent snapshots to see **Started Following** and **Unfollowed** profiles
 - Highlight accounts that were disabled or reactivated between loads
 - Optional **Auto-update** per account: refresh on a new day when you open Instagram, with a clickable notification when changes are found
+- Optional **History** per account (off by default): keep and browse past changes for 1–4 weeks below the Unfollowed list
 - Light / dark theme with automatic detection and manual toggle
 - All strings in English (`_locales/en/messages.json`)
 
 ## Requirements
 
-- Firefox 109 or newer (Manifest V3)
+- Firefox 140 or newer on desktop / Firefox for Android 142 or newer (Manifest V3, built-in data collection consent)
 - An active Instagram login in the same Firefox profile
 
 ## Installation
@@ -40,10 +41,15 @@ The extension saves snapshots of a user's following list on different days and c
 4. Load the same account again on a different day to compare snapshots.
 5. Use the **Started Following** / **Unfollowed** tabs to view the differences.
 6. Toggle **Auto on / Auto off** next to an account to enable daily automatic updates. When changes are detected, a toast appears in the top-right corner; click it to open the tracker for that account.
-7. Use the sun/moon button in the header to switch between light and dark mode, and the **About** link for a short in-app guide.
-8. Use the refresh icon to re-load an account immediately, or the trash icon to delete its stored data.
+7. Choose **History: Off / 1 week / 2 weeks / 3 weeks / 4 weeks** next to an account to keep older snapshots. The latest update is always shown in the tabs; older changes appear below the Unfollowed list as collapsible date ranges. Turning history off keeps only the two most recent snapshots.
+8. Use the sun/moon button in the header to switch between light and dark mode, and the **About** link for a short in-app guide.
+9. Use the refresh icon to re-load an account immediately, or the trash icon to delete its stored data.
 
 Snapshots are saved once per calendar day. Loading the same account again on the same day replaces that day's snapshot.
+
+### Storage and history
+
+Firefox `storage.local` has a default quota of about **10 MB** per extension. This add-on requests `unlimitedStorage`, which removes that fixed cap so storage is limited mainly by available disk space (Firefox stores it in its local storage database). With history enabled, each account keeps at most one snapshot per day for the chosen window (up to 29 snapshots for 4 weeks); a snapshot of 1,000 profiles is roughly 150–250 KB as JSON, so a few large accounts over 4 weeks use a few MB.
 
 ## Permissions
 
@@ -54,7 +60,7 @@ Snapshots are saved once per calendar day. Loading the same account again on the
 | `unlimitedStorage` | Allows storing large following lists for multiple accounts |
 | `https://www.instagram.com/*` | Reads the logged-in session's following lists directly from Instagram |
 
-All data stays in your browser's local storage. The extension does not send your data to any third-party server; it only talks to Instagram using your existing logged-in session.
+All data stays in your browser's local storage. The extension does not send your data to any third-party server; it only talks to Instagram using your existing logged-in session. The manifest declares `data_collection_permissions.required: ["none"]` accordingly.
 
 ## Limitations and troubleshooting
 

@@ -109,44 +109,77 @@ async function init() {
     m && (p["X-Ig-App-Id"] = m[0]),
     sessionStorage.getItem("www-claim-v2") && (p["X-Ig-Www-Claim"] = sessionStorage.getItem("www-claim-v2"));
 
-    const w = `<div class="igft-modal${AUTO ? " igft-auto" : ""}" data-theme="${theme}"${AUTO ? ' style="display:none"' : ""}>
-        <div class="igft-modal-dialog">
-            <div class="igft-modal-content">
-                <div class="igft-modal-body">
-                    <div class="igft-header">
-                        <div class="igft-h1">${browser.i18n.getMessage("extName")}</div>
-                        <button type="button" class="igft-theme-btn" id="themeToggle"></button>
-                    </div>
-                    <div class="p-4">
-                        <div class="info">${browser.i18n.getMessage("modalDescription")} v${browser.runtime.getManifest().version} &middot; <a href="#" id="aboutLink">${browser.i18n.getMessage("about")}</a></div>
-                        <div class="status">
-                            <form>
-                                <input type="text" class="mr-2" id="addInput" placeholder="${browser.i18n.getMessage("usernameInput")}" required>
-                                <button type="submit" class="btn-primary" id="addButton">${browser.i18n.getMessage("add")}</button>
-                            </form>
-                        </div>
-                        <div class="users"></div>
-                    </div>
-                    <div class="tabs" style="display:none">
-                        <div>
-                            <input type="radio" name="type" id="following" value="following">
-                            <label for="following">${browser.i18n.getMessage("following")} (<span id="ncount">0</span>)</label>
-                        </div>
-                        <div>
-                            <input type="radio" name="type" id="unfollowed" value="unfollowed">
-                            <label for="unfollowed">${browser.i18n.getMessage("unfollowed")} (<span id="ucount">0</span>)</label>
-                        </div>
-                    </div>
-                    <div class="tab-content" id="tab-following"></div>
-                    <div class="tab-content" id="tab-unfollowed"></div>
+    function elem(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined) el.textContent = text;
+        return el;
+    }
+
+    function banner(text, className) {
+        return elem("div", "banner" + (className ? " " + className : ""), text);
+    }
+
+    function makeIcon(kind) {
+        const holder = document.createElement("span");
+        if (kind === "sync") {
+            holder.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="sync" viewBox="0 0 512 512"><path d="M142.9 142.9c-17.5 17.5-30.1 38-37.8 59.8c-5.9 16.7-24.2 25.4-40.8 19.5s-25.4-24.2-19.5-40.8C55.6 150.7 73.2 122 97.6 97.6c87.2-87.2 228.3-87.5 315.8-1L455 55c6.9-6.9 17.2-8.9 26.2-5.2s14.8 12.5 14.8 22.2l0 128c0 13.3-10.7 24-24 24l-8.4 0c0 0 0 0 0 0L344 224c-9.7 0-18.5-5.8-22.2-14.8s-1.7-19.3 5.2-26.2l41.1-41.1c-62.6-61.5-163.1-61.2-225.3 1zM16 312c0-13.3 10.7-24 24-24l7.6 0 .7 0L168 288c9.7 0 18.5 5.8 22.2 14.8s1.7 19.3-5.2 26.2l-41.1 41.1c62.6 61.5 163.1 61.2 225.3-1c17.5-17.5 30.1-38 37.8-59.8c5.9-16.7 24.2-25.4 40.8-19.5s25.4 24.2 19.5 40.8c-10.8 30.6-28.4 59.3-52.9 83.8c-87.2 87.2-228.3 87.5-315.8 1L57 457c-6.9 6.9-17.2 8.9-26.2 5.2S16 449.7 16 440l0-119.6 0-.7 0-7.6z"/></svg>';
+        } else {
+            holder.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="trash" viewBox="0 0 448 512"><path d="M170.5 51.6L151.5 80l145 0-19-28.4c-1.5-2.2-4-3.6-6.7-3.6l-93.7 0c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80 368 80l48 0 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-8 0 0 304c0 44.2-35.8 80-80 80l-224 0c-44.2 0-80-35.8-80-80l0-304-8 0c-13.3 0-24-10.7-24-24S10.7 80 24 80l8 0 48 0 13.8 0 36.7-55.1C140.9 9.4 158.4 0 177.1 0l93.7 0c18.7 0 36.2 9.4 46.6 24.9zM80 128l0 304c0 17.7 14.3 32 32 32l224 0c17.7 0 32-14.3 32-32l0-304L80 128zm80 64l0 208c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-208c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0l0 208c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-208c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0l0 208c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-208c0-8.8 7.2-16 16-16s16 7.2 16 16z"/></svg>';
+        }
+        return holder.firstElementChild;
+    }
+
+    const v = document.createElement("div");
+    v.className = "igft-modal" + (AUTO ? " igft-auto" : "");
+    v.dataset.theme = theme;
+    if (AUTO) v.style.display = "none";
+    const dialog = elem("div", "igft-modal-dialog");
+    dialog.innerHTML = `<div class="igft-modal-content">
+        <div class="igft-modal-body">
+            <div class="igft-header">
+                <div class="igft-h1"></div>
+                <button type="button" class="igft-theme-btn" id="themeToggle"></button>
+            </div>
+            <div class="p-4">
+                <div class="info"><span class="igft-info-desc"></span> <span class="igft-info-version"></span> &middot; <a href="#" id="aboutLink"></a></div>
+                <div class="status">
+                    <form>
+                        <input type="text" class="mr-2" id="addInput" required>
+                        <button type="submit" class="btn-primary" id="addButton"></button>
+                    </form>
+                </div>
+                <div class="users"></div>
+            </div>
+            <div class="tabs" style="display:none">
+                <div>
+                    <input type="radio" name="type" id="following" value="following">
+                    <label for="following"></label>
+                </div>
+                <div>
+                    <input type="radio" name="type" id="unfollowed" value="unfollowed">
+                    <label for="unfollowed"></label>
                 </div>
             </div>
+            <div class="tab-content" id="tab-following"></div>
+            <div class="tab-content" id="tab-unfollowed"></div>
+            <div class="igft-history" id="history"></div>
         </div>
     </div>`;
-    document.body.insertAdjacentHTML("afterbegin", w);
+    v.appendChild(dialog);
+    document.body.insertAdjacentElement("afterbegin", v);
+    v.querySelector(".igft-h1").textContent = browser.i18n.getMessage("extName");
+    v.querySelector(".igft-info-desc").textContent = browser.i18n.getMessage("modalDescription");
+    v.querySelector(".igft-info-version").textContent = "v" + browser.runtime.getManifest().version;
+    v.querySelector("#aboutLink").textContent = browser.i18n.getMessage("about");
+    v.querySelector("#addInput").placeholder = browser.i18n.getMessage("usernameInput");
+    v.querySelector("#addButton").textContent = browser.i18n.getMessage("add");
+    const ncount = elem("span", "", "0"), ucount = elem("span", "", "0");
+    ncount.id = "ncount";
+    ucount.id = "ucount";
+    v.querySelector('label[for="following"]').append(browser.i18n.getMessage("following") + " (", ncount, ")");
+    v.querySelector('label[for="unfollowed"]').append(browser.i18n.getMessage("unfollowed") + " (", ucount, ")");
     if (!AUTO) document.body.style.overflowY = "hidden";
-
-    const v = document.querySelector(".igft-modal");
     const themeToggle = document.getElementById("themeToggle");
     function applyTheme(value) {
         theme = value;
@@ -164,7 +197,7 @@ async function init() {
         if (n.target.matches(".igft-modal-dialog") || n.target.matches(".igft-modal"))
             return v.remove(), document.body.style.overflowY = "visible", e = !1, void t.abort();
     }), !h)
-        return AUTO ? (v.remove(), document.documentElement.removeAttribute("data-igft-mode"), void 0) : void (document.querySelector(".igft-modal .status").innerHTML = '<span class="circle danger"></span> ' + browser.i18n.getMessage("loginWarning"));
+        return AUTO ? (v.remove(), document.documentElement.removeAttribute("data-igft-mode"), void 0) : void document.querySelector(".igft-modal .status").replaceChildren(elem("span", "circle danger"), document.createTextNode(" " + browser.i18n.getMessage("loginWarning")));
 
     let y = document.getElementById("addButton");
     document.getElementById("aboutLink").addEventListener("click", function (e) {
@@ -185,66 +218,160 @@ async function init() {
         return (e || []).filter(e => !t[e.id] && (t[e.id] = !0, !0));
     }
 
-    function M(e, t = "") {
-        const n = e.full_name.length > 0 ? e.full_name : "&nbsp;";
-        return '<a id="user_' + e.id + '" href="https://www.instagram.com/' + e.username + '/" target="_blank" class="row flex items-center justify-between"><span class="flex items-center"><img src="' + e.profile_pic + '" loading="lazy"><span class="flex flex-col"><span>@' + e.username + '</span><span style="color:#aaa">' + n + '</span></span></span><span class="accountbadge">' + t + "</span></a>";
+    function historySelect(weeks) {
+        const sel = elem("select", "igft-history-select");
+        sel.dataset.enabled = weeks > 0 ? "true" : "false";
+        sel.title = browser.i18n.getMessage("historyHint");
+        sel.setAttribute("aria-label", browser.i18n.getMessage("historyHint"));
+        [0, 1, 2, 3, 4].forEach(v => {
+            const opt = elem("option", "", 0 === v ? browser.i18n.getMessage("historyOff") : browser.i18n.getMessage(v === 1 ? "weekSingular" : "weekPlural", [String(v)]));
+            opt.value = String(v);
+            if (weeks === v) opt.selected = true;
+            sel.appendChild(opt);
+        });
+        return sel;
+    }
+
+    function M(e, badgeClass = "", badgeText = "", id = e.id) {
+        const a = elem("a", "row flex items-center justify-between");
+        a.id = "user_" + id;
+        a.href = "https://www.instagram.com/" + encodeURIComponent(e.username) + "/";
+        a.target = "_blank";
+        const left = elem("span", "flex items-center");
+        const img = elem("img");
+        img.src = e.profile_pic || "";
+        img.loading = "lazy";
+        const col = elem("span", "flex flex-col");
+        col.appendChild(elem("span", "", "@" + e.username));
+        const name = elem("span", "", e.full_name && e.full_name.length > 0 ? e.full_name : " ");
+        name.style.color = "#aaa";
+        col.appendChild(name);
+        left.append(img, col);
+        const badge = elem("span", "accountbadge");
+        if (badgeClass) badge.appendChild(elem("span", badgeClass, badgeText));
+        a.append(left, badge);
+        return a;
     }
 
     function E() {
         if (P()) return;
-        let e = "";
+        const frag = document.createDocumentFragment();
         s.forEach((t, n) => {
-            const i = s[n].following;
+            const i = t.following || [];
             let r = i.length > 0 ? i[i.length - 1].date : null;
-            r = null === r ? browser.i18n.getMessage("never") : r == D() ? browser.i18n.getMessage("today") : function (e) {
-                let t = e.split("-");
-                return new Date(t[0], t[1] - 1, t[2]);
-            }(r).toLocaleDateString();
-            e += '<div class="user ' + (a == n ? "active" : "") + '" id="' + n + '"><div class="flex items-center"><img src="' + t.profile_pic + '"><div><div>@' + t.username + '</div><div class="userinfo">' + browser.i18n.getMessage("totalFollowing") + ": " + (t.count || 0).toLocaleString() + ' | ' + browser.i18n.getMessage("lastLoad") + ": " + r + '</div></div></div><div class="actions"><button type="button" class="igft-auto-switch' + (t.autoUpdate ? " on" : "") + '" role="switch" aria-checked="' + (t.autoUpdate ? "true" : "false") + '" title="' + browser.i18n.getMessage("autoUpdateHint") + '"><span class="igft-auto-label">' + browser.i18n.getMessage(t.autoUpdate ? "autoOn" : "autoOff") + '</span><span class="igft-auto-track"><i></i></span></button><svg xmlns="http://www.w3.org/2000/svg" class="sync" viewBox="0 0 512 512"><path d="M142.9 142.9c-17.5 17.5-30.1 38-37.8 59.8c-5.9 16.7-24.2 25.4-40.8 19.5s-25.4-24.2-19.5-40.8C55.6 150.7 73.2 122 97.6 97.6c87.2-87.2 228.3-87.5 315.8-1L455 55c6.9-6.9 17.2-8.9 26.2-5.2s14.8 12.5 14.8 22.2l0 128c0 13.3-10.7 24-24 24l-8.4 0c0 0 0 0 0 0L344 224c-9.7 0-18.5-5.8-22.2-14.8s-1.7-19.3 5.2-26.2l41.1-41.1c-62.6-61.5-163.1-61.2-225.3 1zM16 312c0-13.3 10.7-24 24-24l7.6 0 .7 0L168 288c9.7 0 18.5 5.8 22.2 14.8s1.7 19.3-5.2 26.2l-41.1 41.1c62.6 61.5 163.1 61.2 225.3-1c17.5-17.5 30.1-38 37.8-59.8c5.9-16.7 24.2-25.4 40.8-19.5s25.4 24.2 19.5 40.8c-10.8 30.6-28.4 59.3-52.9 83.8c-87.2 87.2-228.3 87.5-315.8 1L57 457c-6.9 6.9-17.2 8.9-26.2 5.2S16 449.7 16 440l0-119.6 0-.7 0-7.6z"/></svg><svg xmlns="http://www.w3.org/2000/svg" class="trash" viewBox="0 0 448 512"><path d="M170.5 51.6L151.5 80l145 0-19-28.4c-1.5-2.2-4-3.6-6.7-3.6l-93.7 0c-2.7 0-5.2 1.3-6.7 3.6zm147-26.6L354.2 80 368 80l48 0 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-8 0 0 304c0 44.2-35.8 80-80 80l-224 0c-44.2 0-80-35.8-80-80l0-304-8 0c-13.3 0-24-10.7-24-24S10.7 80 24 80l8 0 48 0 13.8 0 36.7-55.1C140.9 9.4 158.4 0 177.1 0l93.7 0c18.7 0 36.2 9.4 46.6 24.9zM80 128l0 304c0 17.7 14.3 32 32 32l224 0c17.7 0 32-14.3 32-32l0-304L80 128zm80 64l0 208c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-208c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0l0 208c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-208c0-8.8 7.2-16 16-16s16 7.2 16 16zm80 0l0 208c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-208c0-8.8 7.2-16 16-16s16 7.2 16 16z"/></svg></div></div>';
+            r = null === r ? browser.i18n.getMessage("never") : FmtDate(r);
+            const row = elem("div", "user" + (a == n ? " active" : ""));
+            row.id = String(n);
+            const left = elem("div", "flex items-center");
+            const img = elem("img");
+            img.src = t.profile_pic || "";
+            const info = elem("div");
+            info.appendChild(elem("div", "", "@" + t.username));
+            info.appendChild(elem("div", "userinfo", browser.i18n.getMessage("totalFollowing") + ": " + (t.count || 0).toLocaleString() + " | " + browser.i18n.getMessage("lastLoad") + ": " + r));
+            left.append(img, info);
+            const actions = elem("div", "actions");
+            const sw = elem("button", "igft-auto-switch" + (t.autoUpdate ? " on" : ""));
+            sw.type = "button";
+            sw.setAttribute("role", "switch");
+            sw.setAttribute("aria-checked", t.autoUpdate ? "true" : "false");
+            sw.title = browser.i18n.getMessage("autoUpdateHint");
+            sw.appendChild(elem("span", "igft-auto-label", browser.i18n.getMessage(t.autoUpdate ? "autoOn" : "autoOff")));
+            const track = elem("span", "igft-auto-track");
+            track.appendChild(elem("i"));
+            sw.appendChild(track);
+            actions.append(sw, historySelect(t.historyWeeks || 0), makeIcon("sync"), makeIcon("trash"));
+            row.append(left, actions);
+            frag.appendChild(row);
         });
-        document.querySelector(".users").innerHTML = e;
+        document.querySelector(".users").replaceChildren(frag);
+    }
+
+    function setRows(target, items, emptyText, rowFn) {
+        if (!items.length) return target.replaceChildren(banner(emptyText));
+        const frag = document.createDocumentFragment();
+        items.forEach((u, j) => frag.appendChild(rowFn(u, j)));
+        target.replaceChildren(frag);
     }
 
     function L() {
         if (P()) return;
-        let e = "";
+        const tabs = document.querySelector(".tabs"), tabFollowing = document.getElementById("tab-following"), tabUnfollowed = document.getElementById("tab-unfollowed"), history = document.getElementById("history");
         if (0 == s.length)
-            return document.querySelector(".tabs").style.display = "none", document.querySelectorAll(".tab-content").forEach(e => {
-                e.innerHTML = "", e.style.display = "none";
-            }), void document.querySelectorAll('input[type="radio"][name="type"]').forEach(e => {
+            return tabs.style.display = "none", [tabFollowing, tabUnfollowed].forEach(e => {
+                e.replaceChildren(), e.style.display = "none";
+            }), history.replaceChildren(), void document.querySelectorAll('input[type="radio"][name="type"]').forEach(e => {
                 e.checked = !1;
             });
-        document.querySelector(".tabs").style.display = "block";
-        document.querySelector('.tabs input[type="radio"]:checked') || (document.getElementById("following").checked = !0, document.getElementById("tab-following").style.display = "block");
-        const t = s[a].following, n = D();
-        if (1 == t.length && t[0].date == n)
-            return e = '<div class="banner success">' + browser.i18n.getMessage("successBanner") + "</div>", document.getElementById("tab-following").innerHTML = e, document.getElementById("tab-unfollowed").innerHTML = e, document.getElementById("ucount").innerHTML = 0, void (document.getElementById("ncount").innerHTML = 0);
-        if (t.length < 2)
-            return e = '<div class="banner">' + browser.i18n.getMessage("noComparisonYet") + "</div>", document.getElementById("tab-following").innerHTML = e, document.getElementById("tab-unfollowed").innerHTML = e, document.getElementById("ucount").innerHTML = 0, void (document.getElementById("ncount").innerHTML = 0);
-        const i = b(t[0].users), o = b(t[1].users);
+        tabs.style.display = "block";
+        document.querySelector('.tabs input[type="radio"]:checked') || (document.getElementById("following").checked = !0, tabFollowing.style.display = "block");
+        const t = s[a].following || [], n = D();
+        if (1 == t.length && t[0].date == n) {
+            const msg = browser.i18n.getMessage("successBanner");
+            tabFollowing.replaceChildren(banner(msg, "success"));
+            tabUnfollowed.replaceChildren(banner(msg, "success"));
+            ucount.textContent = "0";
+            ncount.textContent = "0";
+            history.replaceChildren();
+            return;
+        }
+        if (t.length < 2) {
+            const msg = browser.i18n.getMessage("noComparisonYet");
+            tabFollowing.replaceChildren(banner(msg));
+            tabUnfollowed.replaceChildren(banner(msg));
+            ucount.textContent = "0";
+            ncount.textContent = "0";
+            history.replaceChildren();
+            return;
+        }
+        const recent = t.slice(-2), i = b(recent[0].users), o = b(recent[1].users);
         let l = {};
         for (const item of i) l[item.id] = !0;
         let c = {};
         for (const item of o) c[item.id] = !0;
         const d = s[a].id, u = r[d] || [], m = i.filter(e => void 0 === c[e.id]);
-        e = "";
-        m.forEach(t => {
-            const n = !0 === t.disabled ? '<span class="danger">' + browser.i18n.getMessage("disabledAccount") + "</span>" : "";
-            e += M(t, n);
-        });
-        0 == m.length && (e = '<div class="banner">' + browser.i18n.getMessage("noUnfollowed") + "</div>");
-        document.getElementById("tab-unfollowed").innerHTML = e;
+        setRows(tabUnfollowed, m, browser.i18n.getMessage("noUnfollowed"), t => M(t, !0 === t.disabled ? "danger" : "", browser.i18n.getMessage("disabledAccount")));
         const g = o.filter(e => void 0 === l[e.id]);
-        e = "";
-        g.forEach(t => {
+        setRows(tabFollowing, g, browser.i18n.getMessage("noNewFollowing"), t => {
             u.includes(t.id) && (t.reactivated = !0);
-            const n = t.reactivated ? '<span class="success">' + browser.i18n.getMessage("enabledAccount") + "</span>" : "";
-            e += M(t, n);
+            return M(t, t.reactivated ? "success" : "", browser.i18n.getMessage("enabledAccount"));
         });
-        0 == g.length && (e = '<div class="banner">' + browser.i18n.getMessage("noNewFollowing") + "</div>");
-        document.getElementById("tab-following").innerHTML = e;
-        document.getElementById("ucount").innerHTML = m.length;
-        document.getElementById("ncount").innerHTML = g.length;
+        ucount.textContent = String(m.length);
+        ncount.textContent = String(g.length);
+        renderHistory();
+    }
+
+    function renderHistory() {
+        const el = document.getElementById("history");
+        const weeks = s[a].historyWeeks || 0;
+        if (!weeks) return void el.replaceChildren();
+        const t = s[a].following || [];
+        const frag = document.createDocumentFragment();
+        frag.appendChild(elem("div", "igft-history-title", browser.i18n.getMessage("historyTitle")));
+        let count = 0;
+        for (let k = t.length - 3; k >= 0; k--) {
+            const older = b(t[k].users), newer = b(t[k + 1].users);
+            const oldMap = {}, newMap = {};
+            older.forEach(u => oldMap[u.id] = !0);
+            newer.forEach(u => newMap[u.id] = !0);
+            const added = newer.filter(u => !oldMap[u.id]);
+            const removed = older.filter(u => !newMap[u.id]);
+            count++;
+            const details = elem("details");
+            details.appendChild(elem("summary", "", browser.i18n.getMessage("historySummary", [FmtDate(t[k].date), FmtDate(t[k + 1].date), String(added.length), String(removed.length)])));
+            const body = elem("div", "igft-history-body");
+            if (added.length) {
+                body.appendChild(elem("div", "igft-history-group", browser.i18n.getMessage("following")));
+                added.forEach((u, j) => body.appendChild(M(u, "", "", "h" + k + "_" + j + "_" + u.id)));
+            }
+            if (removed.length) {
+                body.appendChild(elem("div", "igft-history-group", browser.i18n.getMessage("unfollowed")));
+                removed.forEach((u, j) => body.appendChild(M(u, "", "", "h" + k + "r" + j + "_" + u.id)));
+            }
+            details.appendChild(body);
+            frag.appendChild(details);
+        }
+        if (!count) frag.appendChild(banner(browser.i18n.getMessage("noHistoryYet")));
+        el.replaceChildren(frag);
     }
 
     async function S(e, n) {
@@ -294,6 +421,19 @@ async function init() {
             a = index;
             L();
         }
+    });
+
+    document.querySelector(".users").addEventListener("change", ev => {
+        const sel = ev.target.closest(".igft-history-select");
+        if (!sel) return;
+        const idx = parseInt(sel.closest(".user").id);
+        const weeks = parseInt(sel.value) || 0;
+        s[idx].historyWeeks = weeks;
+        pruneFollowing(s[idx].following || [], weeks);
+        browser.storage.local.set({data: s});
+        a = idx;
+        E();
+        L();
     });
 
     document.querySelectorAll('.tabs input[type="radio"]').forEach(e => {
@@ -412,6 +552,26 @@ async function init() {
         return `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`;
     }
 
+    function FmtDate(d) {
+        if (d == D()) return browser.i18n.getMessage("today");
+        const t = d.split("-");
+        return new Date(t[0], t[1] - 1, t[2]).toLocaleDateString();
+    }
+
+    function pruneFollowing(u, weeks) {
+        const e = new Date;
+        e.setDate(e.getDate() - (weeks || 0) * 7);
+        const cutoff = weeks > 0 ? `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}` : null;
+        const seen = {};
+        const last = u.length - 1;
+        for (let i = last; i >= 0; i--) {
+            const snap = u[i];
+            const keep = !seen[snap.date] && (i >= last - 1 || (cutoff && snap.date >= cutoff));
+            if (!keep) u.splice(i, 1);
+            else seen[snap.date] = !0;
+        }
+    }
+
     function R(e) {
         return {
             id: String(void 0 !== e.pk ? e.pk : e.pk_id),
@@ -528,7 +688,7 @@ async function init() {
             if (P()) return;
             if (n.is_private && !n.followed_by_viewer && n.username != f)
                 throw browser.i18n.getMessage("privateAccount");
-            const l = {id: n.id, username: n.username, profile_pic: n.profile_pic, count: n.count, following: []};
+            const l = {id: n.id, username: n.username, profile_pic: n.profile_pic, count: n.count, following: [], historyWeeks: 0};
             null == o ? (s.push(l), a = s.length - 1) : (s[o].profile_pic = l.profile_pic, s[o].count = l.count, a = o);
             await async function (t) {
                 e = !0;
@@ -613,7 +773,7 @@ async function init() {
                     H();
                     $();
                     u.push({date: D(), users: a});
-                    u.length > 2 && u.shift();
+                    pruneFollowing(u, s[t].historyWeeks || 0);
                     i++;
                     await browser.storage.local.set({data: s, limit: i, disabledAccounts: r});
                     E();

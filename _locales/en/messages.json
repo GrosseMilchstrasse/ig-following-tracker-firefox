@@ -98,6 +98,27 @@
     "noComparisonYet": {
         "message": "Load this account again on a different day to compare changes."
     },
+    "historyHint": {
+        "message": "Keep past changes for this account"
+    },
+    "historyOff": {
+        "message": "History: Off"
+    },
+    "weekSingular": {
+        "message": "$1 week"
+    },
+    "weekPlural": {
+        "message": "$1 weeks"
+    },
+    "historyTitle": {
+        "message": "History"
+    },
+    "historySummary": {
+        "message": "$1 → $2 (+$3 following, -$4 unfollowed)"
+    },
+    "noHistoryYet": {
+        "message": "No earlier changes recorded yet."
+    },
     "lastLoad": {
         "message": "Last load"
     },
